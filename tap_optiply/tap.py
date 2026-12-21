@@ -55,6 +55,11 @@ class TapOptiply(Tap):
             th.DateTimeType,
             description="The earliest record date to sync",
         ),
+        th.Property(
+            "url_base",
+            th.StringType,
+            description="Optional API base URL",
+        ),
     ).to_dict()
 
     def __init__(self, *args, **kwargs):
