@@ -34,10 +34,6 @@ class OptiplyStream(RESTStream):
 
     # Base URL
     url_base = "https://api.optiply.com/v1"
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        self.url_base = self.config.get("url_base") or self.url_base
-        self._authenticator = None
 
     # Timeout settings (in seconds)
     request_timeout = 60  # 60 seconds default timeout for all streams
@@ -48,6 +44,7 @@ class OptiplyStream(RESTStream):
     def __init__(self, *args, **kwargs):
         """Initialize the stream."""
         super().__init__(*args, **kwargs)
+        self.url_base = self.config.get("url_base") or self.url_base
         self._authenticator = None
         
         # Configure retry strategy
